@@ -1,0 +1,3 @@
+# Personalizar os templates
+# Verificar o fluxograma de autenticação e tudo mais
+# Usar celery para envio de e-mail.

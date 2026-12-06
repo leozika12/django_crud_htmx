@@ -1,0 +1,47 @@
+# Ter o node instalado
+
+# cd node
+# npm install -D tailwindcss@3
+# npx tailwindcss init
+# Configure o tailwind.config.js
+
+module.exports = {
+    content: [
+        "../templates/**/*.html",
+        "../**/templates/**/*.html",
+    ],
+    theme: {
+        extend: {},
+    },
+    plugins: [],
+}
+# Crie o arquivo tailwind.css
+static/css/tailwind.css
+```
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+# npx tailwindcss -i ../static/css/tailwind.css -o ../static/css/style.css --watch
+
+# Teste se o Tailwind está funcionando
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+E verifique se está funcionando os estilos
+
+# Trabalhando durante desenvolvimento
+Terminal 1
+python manage.py runserver
+
+Terminal 2
+cd node
+npx tailwindcss -i ../static/css/tailwind.css -o ../static/css/style.css --watch
+
+# Em produção
+npx tailwindcss -i ../static/css/tailwind.css -o ../static/css/style.css --minify
+
+depois 
+python manage.py collectstatic --noinput
+
+# Adicionar minify no package.json em "scripts"
+    "minify": "tailwindcss -i ../static/css/tailwind.css -o ../static/css/style.css --minify"

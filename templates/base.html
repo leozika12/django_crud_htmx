@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,11 +8,11 @@
     <title>
         {% block title %}Meu Sistema{% endblock %}
     </title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="{% static 'css/style.min.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
 
-<body class="min-h-screen bg-slate-100 text-slate-900 antialiased">
+<body class="min-h-screen bg-pink-100 text-slate-900 antialiased">
     {% if messages %}
         <div class="fixed top-4 right-4 z-50 space-y-2">
             {% for message in messages %}
