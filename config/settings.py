@@ -10,7 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 from pathlib import Path
-from decouple import config as env_config
+from decouple import config as env_config, Csv
 import dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -26,7 +26,7 @@ SECRET_KEY = env_config('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env_config("DEBUG", default=False, cast=bool)
 
-ALLOWED_HOSTS = env_config('ALLOWED_HOSTS', cast=list)
+ALLOWED_HOSTS = env_config('ALLOWED_HOSTS', cast=Csv())
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -65,7 +65,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR, 'templates'],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -84,16 +84,16 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
-
-if not DEBUG:
-    DATABASES["default"] = dj_database_url.parse(
-        env_config("DATABASE_URL")
+    "default": dj_database_url.parse(
+        env_config("DATABASE_URL"),
+        conn_max_age=env_config(
+            "DB_CONN_MAX_AGE",
+            default=0,
+            cast=int
+        ),
+        conn_health_checks=True,
     )
+}
 
     
 # Password validation
@@ -130,26 +130,40 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = "/static/"
+
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
+
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
 
-if not DEBUG:
-    DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
-else:
-    MEDIA_ROOT = BASE_DIR / "media"
-
-CLOUDINARY_STORAGE = {
-    'CLOUD_NAME': env_config('CLOUD_NAME'),
-    'API_KEY': env_config('CLOUD_API_KEY'),
-    'API_SECRET': env_config('CLOUD_API_SECRET'),
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
 }
 
+if not DEBUG:
+    CLOUDINARY_STORAGE = {
+        "CLOUD_NAME": env_config("CLOUDINARY_CLOUD_NAME"),
+        "API_KEY": env_config("CLOUDINARY_API_KEY"),
+        "API_SECRET": env_config("CLOUDINARY_API_SECRET"),
+    }
 
+    STORAGES["default"] = {
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+    }
+
+    STORAGES["staticfiles"] = {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    }
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
