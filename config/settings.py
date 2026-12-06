@@ -175,9 +175,9 @@ if not DEBUG:
         "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
     }
 
-    STORAGES["staticfiles"] = {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
-    }
+    # STORAGES["staticfiles"] = {
+    #     "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    # }
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
