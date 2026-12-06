@@ -24,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = env_config('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = env_config('DEBUG', cast=bool)
+DEBUG = env_config("DEBUG", default=False, cast=bool)
 
 ALLOWED_HOSTS = env_config('ALLOWED_HOSTS', cast=list)
 
@@ -90,9 +90,12 @@ DATABASES = {
     }
 }
 
-if env_config('DEBUG') == False:
-    DATABASES['default'] = dj_database_url.parse(env_config('DATABASE_URL'))
+if not DEBUG:
+    DATABASES["default"] = dj_database_url.parse(
+        env_config("DATABASE_URL")
+    )
 
+    
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
