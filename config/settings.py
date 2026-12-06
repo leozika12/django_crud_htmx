@@ -84,16 +84,16 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 DATABASES = {
-    "default": dj_database_url.parse(
-        env_config("DATABASE_URL"),
-        conn_max_age=env_config(
-            "DB_CONN_MAX_AGE",
-            default=0,
-            cast=int
-        ),
-        conn_health_checks=True,
-    )
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
 }
+
+if not DEBUG:
+    DATABASES["default"] = dj_database_url.parse(
+        env_config("DATABASE_URL")
+    )
 
     
 # Password validation
@@ -130,16 +130,13 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = "/static/"
-
+STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
-
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
 
 STORAGES = {
     "default": {
@@ -161,9 +158,9 @@ if not DEBUG:
         "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
     }
 
-    STORAGES["staticfiles"] = {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
-    }
+    # STORAGES["staticfiles"] = {
+    #     "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    # }
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
