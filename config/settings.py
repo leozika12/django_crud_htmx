@@ -138,27 +138,15 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "/media/"
 
-STORAGES = {
-    "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
-    },
-    "staticfiles": {
-        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
-    },
-}
-
 if not DEBUG:
+    DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
     CLOUDINARY_STORAGE = {
         "CLOUD_NAME": env_config("CLOUDINARY_CLOUD_NAME"),
         "API_KEY": env_config("CLOUDINARY_API_KEY"),
         "API_SECRET": env_config("CLOUDINARY_API_SECRET"),
     }
-
-    DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
-
-    # STORAGES["staticfiles"] = {
-    #     "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
-    # }
+else:
+    MEDIA_ROOT = BASE_DIR / 'media'
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
