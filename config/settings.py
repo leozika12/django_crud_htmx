@@ -154,9 +154,7 @@ if not DEBUG:
         "API_SECRET": env_config("CLOUDINARY_API_SECRET"),
     }
 
-    STORAGES["default"] = {
-        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
-    }
+    DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 
     # STORAGES["staticfiles"] = {
     #     "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
