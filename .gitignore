@@ -226,3 +226,4 @@ node/
 media/
 static/
 .env*
+migrations/
