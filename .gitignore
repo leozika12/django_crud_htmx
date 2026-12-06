@@ -227,3 +227,4 @@ media/
 static/
 .env*
 migrations/
+**/migrations/
