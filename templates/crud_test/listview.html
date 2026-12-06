@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-6 py-8">
+
+    <!-- Cabeçalho -->
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">
+            Imagens
+        </h1>
+
+        <p class="mt-1 text-sm text-gray-500">
+            Gerenciamento de imagens cadastradas.
+        </p>
+    </div>
+
+    <!-- Tabela -->
+    <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+
+        <table class="w-full text-sm text-left">
+
+            <thead class="bg-gray-50 text-xs uppercase text-gray-500">
+                <tr>
+                    <th class="px-6 py-4">ID</th>
+                    <th class="px-6 py-4">Imagem</th>
+                    <th class="px-6 py-4">Nome</th>
+                    <th class="px-6 py-4">Ações</th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y divide-gray-200">
+
+                {% for object in object_list %}
+
+                <tr class="hover:bg-gray-50 transition-colors">
+
+                    <td class="px-6 py-4 text-gray-500">
+                        {{ object.pk }}
+                    </td>
+
+                    <td class="px-6 py-4">
+                        {% if object.image %}
+
+                            <a href="{{ object.image.url }}" target="_blank" rel="noopener">
+                                <img
+                                    src="{{ object.image.url }}"
+                                    alt="{{ object.name }}"
+                                    loading="lazy"
+                                    class="w-20 h-20 rounded-lg object-cover border border-gray-200"
+                                >
+                            </a>
+
+                        {% else %}
+
+                            <div class="w-20 h-20 rounded-lg bg-gray-100 flex items-center justify-center text-xs text-gray-400">
+                                Sem imagem
+                            </div>
+
+                        {% endif %}
+                    </td>
+
+                    <td class="px-6 py-4 font-medium text-gray-900">
+                        {{ object.name }}
+                    </td>
+
+                    <td class="px-6 py-4">
+
+                        {% if object.image %}
+                            <a
+                                href="{{ object.image.url }}"
+                                target="_blank"
+                                rel="noopener"
+                                class="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 transition-colors"
+                            >
+                                Visualizar
+                            </a>
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="4" class="px-6 py-12 text-center text-gray-500">
+                        Nenhuma imagem cadastrada.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+</div>
+{% endblock %}
