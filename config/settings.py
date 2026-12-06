@@ -172,7 +172,7 @@ ACCOUNT_SIGNUP_FIELDS = [
 ACCOUNT_UNIQUE_EMAIL = True
 
 # Confirmação obrigatória de e-mail
-ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+ACCOUNT_EMAIL_VERIFICATION = "none"
 
 # Proteção contra enumeração de usuários
 ACCOUNT_PREVENT_ENUMERATION = True
