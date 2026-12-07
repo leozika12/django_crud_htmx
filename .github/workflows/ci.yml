@@ -1,0 +1,45 @@
+name: Django CI
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    env:
+      DEBUG: "True"
+      SECRET_KEY: "chave-exclusiva-para-testes"
+      ALLOWED_HOSTS: "localhost,127.0.0.1,testserver"
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v6
+
+      - name: Configurar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Verificar Django
+        run: python manage.py check
+
+      - name: Verificar migrações
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Aplicar migrações
+        run: python manage.py migrate --noinput
+
+      - name: Executar testes
+        run: python manage.py test
