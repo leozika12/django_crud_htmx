@@ -45,3 +45,8 @@ python manage.py collectstatic --noinput
 
 # Adicionar minify no package.json em "scripts"
     "minify": "tailwindcss -i ../static/css/tailwind.css -o ../static/css/style.css --minify"
+
+Precisa rodar o npm run tailwind toda vez que houver uma alteração no codigo tailwind css.
+Depois npm run minify
+Depois python manage.py collectstatic
+Fazer o commit no github
